@@ -1,0 +1,5 @@
+test_id,case_type,input_source,sample_id,expected_result,observed_result,status,evidence_ref
+TC-01,Normal,original/mock-input.json (record 1),SAMPLE-0001,Pass schema validation with 0 errors; voltage=42 V <= threshold=60 V (state=NORMAL),Pass schema validation; unit=V; errors=[]; state=NORMAL,PASS,output/validation-log.txt [TC-01]
+TC-02,Empty / Missing Input,Synthetic test case (value=null),SAMPLE-0099,Flag MISSING_VALUE and preserve value as None/null without silently replacing with 0,Flagged errors=['MISSING_VALUE']; value_preserved=None,PASS,output/validation-log.txt [TC-02]
+TC-03,Constraint Violation,"Synthetic test case (sensor=pressure, value=-5, status=unknown)",SAMPLE-0100,"Reject record with UNKNOWN_SENSOR, INVALID_STATUS, and OUT_OF_BOUNDS_VALUE","Rejected with errors=['UNKNOWN_SENSOR', 'INVALID_STATUS', 'OUT_OF_BOUNDS_VALUE']",PASS,output/validation-log.txt [TC-03]
+TC-04,Full Input Batch Check,original/mock-input.json (all 24 records),SAMPLE-0001..SAMPLE-0024,All 24 synthetic practice records conform to the 6-field interface schema,Total records checked: 24 | Valid: 24 | Invalid: 0,PASS,output/validation-log.txt [BATCH CHECK]

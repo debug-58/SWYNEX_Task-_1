@@ -1,0 +1,7 @@
+=== BATCH CHECK: original/mock-input.json ===
+Total records checked: 24 | Valid: 24 | Invalid: 0
+
+=== REQUIRED VALIDATION CASES ===
+[TC-01] Normal Case | sample_id=SAMPLE-0001 | unit=V | errors=[] | state=NORMAL
+[TC-02] Missing Input Case (Synthetic) | sample_id=SAMPLE-0099 | value_preserved=None | errors=['MISSING_VALUE']
+[TC-03] Constraint Violation Case (Synthetic) | sample_id=SAMPLE-0100 | value_preserved=-5 | errors=['UNKNOWN_SENSOR', 'INVALID_STATUS', 'OUT_OF_BOUNDS_VALUE']
